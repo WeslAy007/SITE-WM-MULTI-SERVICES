@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WM Multi Services - Photocopie & Impression</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- En-tête / Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="IMAGE/logo.jpeg" alt="Logo WM Multi Services">
+                <h1>WM Multi Services <br>Photocopie & Impression</h1>
+            </div>
+            <div class="header-right">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder="Rechercher...">
+                    <button type="button" id="searchBtn"><i class="fas fa-search"></i></button>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#accueil">Accueil</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Section Accueil / Hero -->
+        <section id="accueil" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-text">
+                        <h2>Salut!</h2>
+                        <p>Bienvenue chez WM Multi Services. Nous vous offrons des solutions professionnelles pour tous vos besoins en photocopie, impression et fournitures de bureau. Qualité et rapidité garanties.</p>
+                        <button class="btn-primary" id="btnLearnMore">En savoir plus</button>
+                    </div>
+                    <div class="hero-image">
+                        <img src="https://tunisianet.com.tn/img/p/1/5/4/1/1/15411.jpg" alt="photo de l'imprimante">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fenêtre Modale (Cachée par défaut) -->
+        <div id="moreInfoModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeModal">&times;</span>
+                <div class="modal-body">
+                    <h2>À propos de WM Multi Services</h2>
+                    <p>WM Multi Services est votre partenaire de confiance à Ouanaminthe pour tous vos travaux de bureau et d'impression.</p>
+                    
+                    <h3>Pourquoi nous choisir ?</h3>
+                    <ul>
+                        <li><i class="fas fa-check-circle"></i> <strong>Photocopies de Qualité  :</strong> Reproduction fidèle de tous vos documents, en noir et blanc ou en couleur.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Service Rapide :</strong> Vos commandes sont réalisées dans les meilleurs délais.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Prix Abordables : </strong> Des tarifs adaptés aux étudiants, particuliers et entreprises.</li>
+                        <li><i class="fas fa-check-circle"></i> <strong>Satisfaction Garantie :</strong> La qualité de nos services est notre priorité.</li>
+                    </ul>
+
+                    <p>Nous nous engageons à fournir un service client exceptionnel et des solutions adaptées aux étudiants, professionnels et entreprises.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Nos Services -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Nos Services</h2>
+                <div class="services-grid">
+                    <!-- Service 1: Photocopie -->
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="IMAGE/photocopie.jpg" alt="Photocopie">
+                        </div>
+                        <h3>Photocopie</h3>
+                        <p>Service de photocopie noir et blanc ou couleur, tous formats, avec une netteté exceptionnelle.</p>
+                        <button class="btn-service" onclick="openServiceModal('Photocopie', 'Nous offrons un service de photocopie professionnel avec une qualité exceptionnelle. Noir et blanc ou couleur, tous formats disponibles.')">Détails</button>
+                    </div>
+
+                    <!-- Service 2: Impression -->
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="IMAGE/photo.jpg" alt="Impression photo">
+                        </div>
+                        <h3>Papier Photo de Haute Qualité</h3>
+                        <p>Donnez vie à vos plus beaux souvenirs avec notre papier photo.</p>
+                        <button class="btn-service" onclick="openServiceModal('Papier Photo', 'Impression de photos sur papier premium de haute qualité. Préservez vos souvenirs avec nos services professionnels.')">Détails</button>
+                    </div>
+
+                    <!-- Service 3: Rame Papier -->
+                    <div class="service-card">
+                        <div class="service-image">
+                            <img src="image/papier.jpg" alt="rame de papier">
+                        </div>
+                        <h3>Rame Papier</h3>
+                        <p>Vente de rames de papier de différentes qualités et grammages pour vos imprimantes et photocopieurs.</p>
+                        <button class="btn-service" onclick="openServiceModal('Rame Papier', 'Nous vendons des rames de papier de différentes qualités et grammages. Idéal pour les imprimantes et photocopieurs.')">Détails</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modal pour les services -->
+        <div id="serviceModal" class="modal">
+            <div class="modal-content">
+                <span class="close-btn" id="closeServiceModal">&times;</span>
+                <div class="modal-body">
+                    <h2 id="serviceTitle">Titre du Service</h2>
+                    <p id="serviceDescription">Description du service</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Contact -->
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <h3>Informations de Contact</h3>
+                        <p><img src="IMAGE/localisation.jpg" alt="Localisation" class="icon-localisation"> <strong>Adresse:</strong> Ouanaminthe</p>
+                        <p><img src="IMAGE/phone.jpg" alt="Téléphone" class="icon-localisation"> <strong>Téléphone:</strong> +509 3205-01-42</p>
+                        <p><img src="IMAGE/email.jpg" alt="E-mail" class="icon-localisation"> <strong>E-mail:</strong> olibriceweslay@gmail.com</p>
+                        <p><img src="IMAGE/horaire.jpg" alt="Horaires" class="icon-localisation"> <strong>Horaires:</strong> Lun-Ven: 8h-18h | Sam: 9h-14h</p>
+                    </div>
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Nom Complet</label>
+                                <input type="text" id="name" name="name" required>
+                                <span class="error-message" id="nameError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Votre adresse email</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="message">Description</label>
+                                <textarea id="message" name="message" rows="4" required></textarea>
+                                <span class="error-message" id="messageError"></span>
+                            </div>
+                            <button type="submit" class="btn-submit" id="submitBtn">Envoyer</button>
+                            <span class="success-message" id="successMessage"></span>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 WM Multi Services. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript pour gérer tous les boutons et interactions -->
+    <script>
+        // ===== MODAL "EN SAVOIR PLUS" =====
+        const moreInfoModal = document.getElementById("moreInfoModal");
+        const btnLearnMore = document.getElementById("btnLearnMore");
+        const closeModal = document.getElementById("closeModal");
+
+        btnLearnMore.addEventListener("click", function() {
+            moreInfoModal.style.display = "block";
+            console.log("Modal 'En savoir plus' ouvert");
+        });
+
+        closeModal.addEventListener("click", function() {
+            moreInfoModal.style.display = "none";
+            console.log("Modal 'En savoir plus' fermé");
+        });
+
+        window.addEventListener("click", function(event) {
+            if (event.target == moreInfoModal) {
+                moreInfoModal.style.display = "none";
+            }
+        });
+
+        // ===== MODAL POUR LES SERVICES =====
+        const serviceModal = document.getElementById("serviceModal");
+        const closeServiceModal = document.getElementById("closeServiceModal");
+
+        function openServiceModal(title, description) {
+            document.getElementById("serviceTitle").textContent = title;
+            document.getElementById("serviceDescription").textContent = description;
+            serviceModal.style.display = "block";
+            console.log("Modal service '" + title + "' ouvert");
+        }
+
+        closeServiceModal.addEventListener("click", function() {
+            serviceModal.style.display = "none";
+            console.log("Modal service fermé");
+        });
+
+        window.addEventListener("click", function(event) {
+            if (event.target == serviceModal) {
+                serviceModal.style.display = "none";
+            }
+        });
+
+        // ===== BOUTON RECHERCHE =====
+        const searchBtn = document.getElementById("searchBtn");
+        const searchInput = document.getElementById("searchInput");
+
+        searchBtn.addEventListener("click", function() {
+            const searchTerm = searchInput.value.trim();
+            if (searchTerm === "") {
+                alert("Veuillez entrer un terme de recherche");
+                console.log("Recherche vide");
+                return;
+            }
+            console.log("Recherche pour: " + searchTerm);
+            alert("Recherche pour: " + searchTerm + "\n(Fonctionnalité à intégrer avec un backend)");
+            searchInput.value = "";
+        });
+
+        searchInput.addEventListener("keypress", function(event) {
+            if (event.key === "Enter") {
+                searchBtn.click();
+            }
+        });
+
+        // ===== FORMULAIRE DE CONTACT =====
+        const contactForm = document.getElementById("contactForm");
+        const nameInput = document.getElementById("name");
+        const emailInput = document.getElementById("email");
+        const messageInput = document.getElementById("message");
+        const successMessage = document.getElementById("successMessage");
+
+        function validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        function clearErrors() {
+            document.getElementById("nameError").textContent = "";
+            document.getElementById("emailError").textContent = "";
+            document.getElementById("messageError").textContent = "";
+            successMessage.textContent = "";
+        }
+
+        contactForm.addEventListener("submit", function(event) {
+            event.preventDefault();
+            clearErrors();
+
+            let isValid = true;
+            const name = nameInput.value.trim();
+            const email = emailInput.value.trim();
+            const message = messageInput.value.trim();
+
+            // Validation du nom
+            if (name === "") {
+                document.getElementById("nameError").textContent = "Le nom est requis";
+                isValid = false;
+            } else if (name.length < 3) {
+                document.getElementById("nameError").textContent = "Le nom doit contenir au moins 3 caractères";
+                isValid = false;
+            }
+
+            // Validation de l'email
+            if (email === "") {
+                document.getElementById("emailError").textContent = "L'email est requis";
+                isValid = false;
+            } else if (!validateEmail(email)) {
+                document.getElementById("emailError").textContent = "Veuillez entrer un email valide";
+                isValid = false;
+            }
+
+            // Validation du message
+            if (message === "") {
+                document.getElementById("messageError").textContent = "Le message est requis";
+                isValid = false;
+            } else if (message.length < 10) {
+                document.getElementById("messageError").textContent = "Le message doit contenir au moins 10 caractères";
+                isValid = false;
+            }
+
+            // Si le formulaire est valide
+            if (isValid) {
+                console.log("Formulaire valide - Données:");
+                console.log("Nom: " + name);
+                console.log("Email: " + email);
+                console.log("Message: " + message);
+
+                // Afficher le message de succès
+                successMessage.textContent = "✓ Message envoyé avec succès! Nous vous recontacterons bientôt.";
+                successMessage.style.color = "green";
+
+                // Réinitialiser le formulaire
+                contactForm.reset();
+
+                // Faire disparaître le message après 5 secondes
+                setTimeout(function() {
+                    successMessage.textContent = "";
+                }, 5000);
+            }
+        });
+
+        // ===== NAVIGATION FLUIDE =====
+        const navLinks = document.querySelectorAll("nav a");
+        navLinks.forEach(link => {
+            link.addEventListener("click", function(event) {
+                event.preventDefault();
+                const targetId = this.getAttribute("href").substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.scrollIntoView({ behavior: "smooth" });
+                    console.log("Navigation vers: " + targetId);
+                }
+            });
+        });
+
+        console.log("Tous les scripts sont chargés et prêts!");
+    </script>
+</body>
+</html>
